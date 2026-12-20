@@ -1,0 +1,27 @@
+name: Offline PowerShell validation
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: PowerShell version
+        shell: pwsh
+        run: $PSVersionTable.PSVersion
+      - name: Parse PowerShell files
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Get-ChildItem -Recurse -Include *.ps1,*.psm1 | ForEach-Object {
+            $tokens = $null; $errors = $null
+            $null = [System.Management.Automation.Language.Parser]::ParseFile($_.FullName,[ref]$tokens,[ref]$errors)
+            if ($errors.Count) { throw ($errors | Out-String) }
+            Write-Host "Parsed $($_.Name)"
+          }
+      - name: Run offline scenarios
+        shell: pwsh
+        run: ./tests/Run-Tests.ps1
