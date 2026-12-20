@@ -1,0 +1,11 @@
+state/
+reports/
+*.tmp
+*.lock
+.env
+.env.*
+*.pem
+*.pfx
+*.p12
+*.key
+*.log
