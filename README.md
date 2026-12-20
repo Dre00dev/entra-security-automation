@@ -2,6 +2,8 @@
 
 **PowerShell and Microsoft Graph | Identity lifecycle administration and security hygiene**
 
+[![Offline PowerShell validation](https://github.com/Dre00dev/entra-security-automation/actions/workflows/ci.yml/badge.svg)](https://github.com/Dre00dev/entra-security-automation/actions/workflows/ci.yml)
+
 A lab-focused reconstruction of identity administration workflows: create or disable cloud-only users, expire temporary consultant accounts, schedule leave-of-absence access changes, and identify accounts requiring inactivity or external-access review.
 
 The goal is to reduce repetitive identity-administration work while preserving explicit approvals, tenant scoping, accountable state transitions and safe defaults.
@@ -95,6 +97,8 @@ Install `Microsoft.Graph.Authentication` from PowerShell Gallery. Connect using 
 Use a separate test tenant, never your work account. This repository does not provision resources, grant app permissions, register schedulers or connect to an organization automatically.
 
 ## Validation and limitations
+
+**Verified on December 19, 2026:** GitHub Actions parsed all PowerShell files and passed 33 offline assertions (no live Graph calls). [Validation evidence](VALIDATION.md) · [CI job log](https://github.com/Dre00dev/entra-security-automation/actions/runs/50566758822/job/156029305174).
 
 The offline test suite exercises decisions, guard conditions, plan-only execution, record persistence, CSV reporting, and rejection of an attempted mutation in fixture mode. CI runs against synthetic data only. It does not verify Graph permissions, licensing, Conditional Access, actual directory mutations, token/session revocation, production authorization, or an unattended scheduler.
 
